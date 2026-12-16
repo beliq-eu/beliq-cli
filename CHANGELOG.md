@@ -5,6 +5,20 @@ breaking change; the rest of its changes are in the git history between the
 version tags (https://github.com/beliq-eu/beliq-cli/tags). 0.1.0 is on npm
 without a tag. Dates are the npm publish date, in UTC.
 
+## 0.6.0 - 2026-12-16
+
+- Breaking: the CLI needs Node.js 24 or later (`engines.node` `>=24`). Before,
+  it declared `>=20.15`. CI tests Node 24 and Node 26.
+- The CLI needs `@beliq/sdk` 0.7.3 or later. Before, it took 0.7.0 or later.
+  A validate batch stops on the failures the SDK's `retryClass` names
+  `budget`, the ones the SDK retries for its whole retry budget. Before, the
+  CLI kept its own copy of that list.
+- `beliq --help` and the package description list the operations as generate,
+  validate, parse and convert. The package description says "Its verdicts
+  carry the check depth the API states, or say that none was stated". Before,
+  it said "Every verdict carries", which overstated it: the API leaves the
+  depth out of some verdicts.
+
 ## 0.5.0 - 2026-11-06
 
 - `validate --format` also accepts `fatturapa`, `facturae`, `eslog` and

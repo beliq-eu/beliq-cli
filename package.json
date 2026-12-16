@@ -1,6 +1,6 @@
 {
   "name": "beliq-cli",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "beliq CLI: generate, validate, parse and convert EU e-invoices (XRechnung, ZUGFeRD, Factur-X, Peppol BIS) from the terminal or CI. Its verdicts carry the check depth the API states, or say that none was stated.",
   "license": "MIT",
   "type": "module",

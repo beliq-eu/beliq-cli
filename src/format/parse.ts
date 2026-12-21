@@ -1,4 +1,5 @@
 import type { ParseResult } from '@beliq/sdk'
+import { pdfInputLine } from '@beliq/sdk/helpers'
 
 function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? '' : 's'}`
@@ -6,9 +7,9 @@ function plural(n: number, word: string): string {
 
 /**
  * A summary of a parse: the detected syntax and profile, then the invoice
- * number, line count, and gross total, then each warning the API sent about
- * what the document holds and the parsed invoice does not. `--json` emits the
- * full result instead.
+ * number, line count, and gross total, then for a PDF which embedded file it was
+ * read from, then each warning the API sent about what the document holds and
+ * the parsed invoice does not. `--json` emits the full result instead.
  */
 export function renderParseHuman(result: ParseResult): string {
   const invoice = result.invoice
@@ -19,7 +20,10 @@ export function renderParseHuman(result: ParseResult): string {
     invoice?.totalGrossAmount != null
       ? `, gross ${invoice.totalGrossAmount} ${invoice.currencyCode ?? ''}`.trimEnd()
       : ''
-  const head = `Parsed a ${result.format}${profile} document: ${number}, ${plural(lines, 'line')}${gross}`
+  const parsed = `Parsed a ${result.format}${profile} document: ${number}, ${plural(lines, 'line')}${gross}`
+  // The SDK's line speaks of a verdict, which parse does not give.
+  const pdf = pdfInputLine(result)?.replace('the verdict is about the embedded XML', 'the invoice was read from the embedded XML')
+  const head = pdf ? `${parsed}\n${pdf}` : parsed
 
   const warnings = result.warnings ?? []
   if (warnings.length === 0) return head

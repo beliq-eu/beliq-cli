@@ -57,6 +57,7 @@ export const PARSE_FIELDS = {
   profileDetected: 'text',
   invoice: 'text',
   warnings: 'text',
+  pdfInput: 'text',
   profileUrn: 'json',
   businessProcessId: 'json',
   franceCtcDetected: 'json',

@@ -326,6 +326,31 @@ describe('parse command', () => {
     )
   })
 
+  it('says which embedded file of a PDF it read, and speaks of no verdict', async () => {
+    const { client } = fakeClient({
+      parse: {
+        format: 'cii',
+        invoice: { number: 'INV-1', lines: [{}] },
+        warnings: [],
+        pdfInput: {
+          containerChecked: false,
+          attachmentName: 'factur-x.xml',
+          attachmentFoundBy: 'associated-file',
+          attachmentCandidates: 2,
+        },
+      },
+    })
+    const { io, out } = recordingIO('%PDF-1.7')
+    await runParse(parseArgs(['parse', 'x.pdf']), { client }, io)
+    expect(out()).toBe(
+      [
+        'Parsed a cii document: invoice INV-1, 1 line',
+        'PDF input: the invoice was read from the embedded XML "factur-x.xml" (found by associated-file). The PDF itself was not checked. 2 embedded files could be taken for the invoice, and nothing compared them.',
+        '',
+      ].join('\n'),
+    )
+  })
+
   it('prints a one-line summary', async () => {
     const { client } = fakeClient()
     const { io, out } = recordingIO('<x/>')
